@@ -1,0 +1,21 @@
+// .eslintrc.js additions
+module.exports = {
+  plugins: ['regex'],
+  overrides: [{
+    files: ['src/**/*.{js,jsx,ts,tsx}'],
+    rules: {
+      'regex/invalid': ['error', [
+        {
+          regex: '>\s*[A-Za-z][A-Za-z0-9 ,.&\':;!\?\-]{3,}\s*<\/',
+          flags: 'g',
+          message: 'Hardcoded UI text detected. Replace with t(\'ns.key\').'
+        },
+        {
+          regex: 'useTranslation\([\'\"]([a-z0-9_]+)[\'\"]\)[\s\S]*?t\([\'\"]\1\.',
+          flags: 'i',
+          message: 'When using useTranslation(\'<ns>\'), call t(\'<bare.key>\').'
+        }
+      ]]
+    }
+  }]
+};
